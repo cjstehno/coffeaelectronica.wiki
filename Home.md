@@ -4,3 +4,4 @@
 ## 2004
 
 * [Proxy Method Logging](wiki/Proxy-Method-Logging)
+* [Two, If By Comparison](wiki/Two,-If-By-Comparison)
