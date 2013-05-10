@@ -3,4 +3,4 @@
 
 ## 2004
 
-* [Proxy Method Logging](Proxy-Method-Logging)
+* [Proxy Method Logging](wiki/Proxy-Method-Logging)
