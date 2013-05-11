@@ -10,6 +10,7 @@
 
 ## 2005
 
+* [Commons Collections: Transformers](wiki/Commons-Collections:-Transformers)
 * [Commons Collections: Predicates](wiki/Commons-Collections:--Predicates)
 
 ## 2004
