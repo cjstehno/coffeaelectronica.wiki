@@ -10,7 +10,7 @@
 
 ## 2005
 
-* [Jakarta Commons Collections: Predicates](wiki/Jakarta-Commons-Collections:--Predicates)
+* [Commons Collections: Predicates](wiki/Commons-Collections:--Predicates)
 
 ## 2004
 
