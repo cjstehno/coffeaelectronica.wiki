@@ -4,6 +4,10 @@
 
 * [Velociscript](wiki/Velociscript)
 
+## 2006
+
+* [Spring+RMI+JNDI=Cool](wiki/Spring-RMI-JNDI=Cool)
+
 ## 2004
 
 * [Proper Care and Feeding of your JDBC](wiki/Proper-Care-and-Feeding-of-your-JDBC)
