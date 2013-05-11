@@ -8,6 +8,10 @@
 
 * [Spring+RMI+JNDI=Cool](wiki/Spring-RMI-JNDI=Cool)
 
+## 2005
+
+* [Jakarta Commons Collections: Predicates](wiki/Jakarta-Commons-Collections:--Predicates)
+
 ## 2004
 
 * [Worker Bean Pattern](wiki/Worker-Bean-Pattern)
