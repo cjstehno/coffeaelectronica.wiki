@@ -1,4 +1,4 @@
-> This is not yet ready for prime time...
+Below are all my blog postings... enjoy.
 
 ## 2013
 
