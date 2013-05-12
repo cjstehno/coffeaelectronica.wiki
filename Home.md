@@ -14,6 +14,7 @@
 
 ## 2006
 
+* [Are You Mocking Me?](wiki/Are-You-Mocking-Me%3F)
 * [Embedding Jetty in Spring](wiki/Embedding-Jetty-in-Spring)
 * [Spring+RMI+JNDI=Cool](wiki/Spring-RMI-JNDI=Cool)
 
