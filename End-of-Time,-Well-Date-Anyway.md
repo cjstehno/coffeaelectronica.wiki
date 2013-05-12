@@ -1,7 +1,5 @@
 > Original Posting: 2/18/2005
 
-<div class="pull-left" style="padding:6px;"><img class="img-rounded" src="/rc/timeclock.jpg"/></div>
-
 I have run across this issue before you need to specify a "far-off" expiration date for something using the `java.util.Date`
 class. Generally I have specified something 100 years in the future like 1/1/2100 or something like that using the old
 deprecated Date constructors... but that is not really a good practice or habit to get into. I came up with two better solutions.
