@@ -14,6 +14,7 @@
 
 ## 2005
 
+* [Spring Inner-class Instantiation](wiki/Spring-Inner-class-Instantiation)
 * [Dynamic JavaScript Loading](wiki/Dynamic-JavaScript-Loading)
 * [End of Time, Well Date Anyway](wiki/End-of-Time,-Well-Date-Anyway)
 * [Commons Collections: Transformers](wiki/Commons-Collections:-Transformers)
