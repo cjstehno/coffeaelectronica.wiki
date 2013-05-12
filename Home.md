@@ -4,6 +4,10 @@
 
 * [Multi-Threaded Work Queue](wiki/Multi-Threaded-Work-Queue)
 
+## 2008
+
+* [Embedding Jetty 6 in Spring](wiki/Embedding-Jetty-6-in-Spring)
+
 ## 2007
 
 * [Velociscript](wiki/Velociscript)
