@@ -10,6 +10,7 @@
 
 ## 2006
 
+* [Embedding Jetty in Spring](wiki/Embedding-Jetty-in-Spring)
 * [Spring+RMI+JNDI=Cool](wiki/Spring-RMI-JNDI=Cool)
 
 ## 2005
