@@ -10,7 +10,8 @@
 
 ## 2005
 
-* [wiki/End of Time, Well Date Anyway](wiki/End-of-Time,-Well-Date-Anyway)
+* [Dynamic JavaScript Loading](wiki/Dynamic-JavaScript-Loading)
+* [End of Time, Well Date Anyway](wiki/End-of-Time,-Well-Date-Anyway)
 * [Commons Collections: Transformers](wiki/Commons-Collections:-Transformers)
 * [Commons Collections: Predicates](wiki/Commons-Collections:--Predicates)
 
