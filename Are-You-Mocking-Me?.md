@@ -241,4 +241,4 @@ lessen that need in most cases. You can use something like Cactus to do your in-
 is done. Though my servlet container can fire up pretty fast, it's still slower than the mock approach when you are in a
 rapid test-driven cycle.
 
-> *Update:*  [JMock 2](http://jmock.org/) is a radical change from version one. See [Are You Still Mocking Me?](/2007/09/are-you-still-mocking-me.html) fo an updated version of this posting.
+> *Update:*  [JMock 2](http://jmock.org/) is a radical change from version one. See [Are You Still Mocking Me?](Are-You-Still-Mocking-Me%3F) for an updated version of this posting.
