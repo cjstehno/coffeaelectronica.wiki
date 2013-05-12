@@ -14,6 +14,7 @@
 
 ## 2005
 
+* [Lazy Bean Mapping and the Command Pattern](wiki/Lazy-Bean-Mapping-and-the-Command-Pattern)
 * [Extracting a Property from a Collection](wiki/Extracting-a-Property-from-a-Collection)
 * [Spring Inner-class Instantiation](wiki/Spring-Inner-class-Instantiation)
 * [Dynamic JavaScript Loading](wiki/Dynamic-JavaScript-Loading)
