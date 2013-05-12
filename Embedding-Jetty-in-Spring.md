@@ -1,6 +1,6 @@
 > Original Posting: 2/1/2006
 
-> The discussion here is based on Jetty 5, while Jetty 6 makes things a lot easier to do. I have an updated version of this post for Jetty 6, [Embedding Jetty 6 in Spring](/2008/08/embedding-jetty-6-in-spring.html).
+> The discussion here is based on Jetty 5, while Jetty 6 makes things a lot easier to do. I have an updated version of this post for Jetty 6, [Embedding Jetty 6 in Spring](Embedding-Jetty-6-in-Spring).
 
 I came across [Jetty](http://jetty.mortbay.org/) a while back and finally got around to really playing with
 it recently. I was amazed at how flexible it was and how easy it was to embed it inside a [Spring](http://springframework.org/)
