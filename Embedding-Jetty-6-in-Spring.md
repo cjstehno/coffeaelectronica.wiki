@@ -1,6 +1,6 @@
 > Original Posting: 8/5/2008
 
-A few years ago, I wrote a blog entry about [Embedding Jetty in Spring](wiki/Embedding-Jetty-in-Spring).
+A few years ago, I wrote a blog entry about [Embedding Jetty in Spring](Embedding-Jetty-in-Spring).
 It became quite popular, at least in relation to other pages on my site. Unfortunately, as I noted in the header of that posting, it has
 become a bit out-dated as newer versions of Jetty have been released. Well, with a little prodding via emails and a handful of free time,
 I have come up with an updated version for [Jetty 6.1.11](http://jetty.mortbay.com/) and [Spring 2.5.5](http://springframework.org/) that
