@@ -2,7 +2,7 @@ Javassist: Mind blown
 
 > Orignal Posting: 5/25/2013
 
-I have been doing a lot with Java reflection recently in one of my personal projects and while doing some research I came across the [Javassist](www.javassist.org) bytecode manipulation API.
+I have been doing a lot with Java reflection recently in one of my personal projects and while doing some research I came across the [Javassist](http://www.javassist.org) bytecode manipulation API.
 
 Javassist allows you to create new classes and/or manipulate existing classes at runtime... at the bytecode level, and it does it without you having to understand all the deep down details of classfiles.
 
