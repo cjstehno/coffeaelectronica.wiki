@@ -1,5 +1,3 @@
-Javassist: Mind blown
-
 > Orignal Posting: 5/25/2013
 
 I have been doing a lot with Java reflection recently in one of my personal projects and while doing some research I came across the [Javassist](http://www.javassist.org) bytecode manipulation API.
