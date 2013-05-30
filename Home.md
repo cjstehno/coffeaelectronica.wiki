@@ -11,6 +11,7 @@ Below are all my blog postings... enjoy.
 
 ## 2007
 
+* [Mocking Objects with Non empty Constructors](wiki/Mocking-Objects-with-Non-empty-Constructors)
 * [Recursion vs Iteration](wiki/Recursion-vs-Iteration)
 * [Map Iteration Tip](wiki/Map-Iteration-Tip)
 * [Are You Still Mocking Me?](wiki/Are-You-Still-Mocking-Me%3F)
