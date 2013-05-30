@@ -7,6 +7,7 @@ Below are all my blog postings... enjoy.
 
 ## 2008
 
+* [Circular Arrays](wiki/Circular-Arrays)
 * [Embedding Jetty 6 in Spring](wiki/Embedding-Jetty-6-in-Spring)
 
 ## 2007
