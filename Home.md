@@ -11,6 +11,7 @@ Below are all my blog postings... enjoy.
 
 ## 2007
 
+* [Export Eclipse Working Sets](wiki/Export-Eclipse-Working-Sets)
 * [Mocking those Stubborn Loggers](wiki/Mocking-those-Stubborn-Loggers)
 * [Custom Spring Editors](wiki/Custom-Spring-Editors)
 * [Creating Spring Contexts-Programmatically](wiki/Creating-Spring-Contexts-Programmatically)
