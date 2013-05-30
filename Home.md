@@ -16,6 +16,7 @@ Below are all my blog postings... enjoy.
 
 ## 2006
 
+* [When Ajax Was Just a Cleanser](wiki/When-Ajax-Was-Just-a-Cleanser)
 * [Are You Mocking Me?](wiki/Are-You-Mocking-Me%3F)
 * [Embedding Jetty in Spring](wiki/Embedding-Jetty-in-Spring)
 * [Spring+RMI+JNDI=Cool](wiki/Spring-RMI-JNDI=Cool)
