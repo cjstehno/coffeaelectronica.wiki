@@ -7,6 +7,7 @@ Below are all my blog postings... enjoy.
 
 ## 2008
 
+* [Fun With Robot: Screen Wrapping](wiki/Fun-With-Robot:-Screen-Wrapping)
 * [Scaling Images With Groovy](wiki/Scaling-Images-With-Groovy)
 * [Cruise Control Project Operations](wiki/Cruise-Control-Project-Operations)
 * [Circular Arrays](wiki/Circular-Arrays)
