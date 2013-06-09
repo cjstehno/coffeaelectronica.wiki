@@ -2,6 +2,7 @@ Below are all my blog postings... enjoy.
 
 ## 2013
 
+* [Mapping Large Data Sets](wiki/Mapping-Large-Data-Sets)
 * [Javassist: Mind Blown](wiki/Javassist:-Mind-Blown)
 * [Multi-Threaded Work Queue](wiki/Multi-Threaded-Work-Queue)
 
