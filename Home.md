@@ -7,6 +7,7 @@ Below are all my blog postings... enjoy.
 
 ## 2008
 
+* [Floating and Following Div](wiki/Floating-and-Following-Div)
 * [Java Regex Search and Replace](wiki/Java-Regex-Search-and-Replace)
 * [Spring Deserialized ObjectFactory](wiki/Spring-Deserialized-ObjectFactory)
 * [Rendering Calendars](wiki/Rendering-Calendars)
