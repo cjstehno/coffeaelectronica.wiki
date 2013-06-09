@@ -4,6 +4,7 @@ Below are all my blog postings... enjoy.
 
 * [Mapping Large Data Sets](wiki/Mapping-Large-Data-Sets)
 * [Javassist: Mind Blown](wiki/Javassist:-Mind-Blown)
+* [Integration Testing with JUnit and Maven](wiki/Integration-Testing-with-JUnit-and-Maven)
 * [Multi-Threaded Work Queue](wiki/Multi-Threaded-Work-Queue)
 
 ## 2008
