@@ -7,6 +7,7 @@ Below are all my blog postings... enjoy.
 
 ## 2008
 
+* [Scaling Images With Groovy](wiki/Scaling-Images-With-Groovy)
 * [Cruise Control Project Operations](wiki/Cruise-Control-Project-Operations)
 * [Circular Arrays](wiki/Circular-Arrays)
 * [Embedding Jetty 6 in Spring](wiki/Embedding-Jetty-6-in-Spring)
