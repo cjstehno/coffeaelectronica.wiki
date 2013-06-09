@@ -7,6 +7,7 @@ Below are all my blog postings... enjoy.
 
 ## 2008
 
+* [Java Regex Search and Replace](wiki/Java-Regex-Search-and-Replace)
 * [Spring Deserialized ObjectFactory](wiki/Spring-Deserialized-ObjectFactory)
 * [Rendering Calendars](wiki/Rendering-Calendars)
 * [Fun With Robot: Screen Wrapping](wiki/Fun-With-Robot:-Screen-Wrapping)
