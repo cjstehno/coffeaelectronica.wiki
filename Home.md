@@ -10,6 +10,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [Simple Image Rotation](wiki/Simple-Image-Rotation)
 * [Puzzle of the Jars and Pebbles](wiki/Puzzle-of-the-Jars-and-Pebbles)
 
 ## 2008
