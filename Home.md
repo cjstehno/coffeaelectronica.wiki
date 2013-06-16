@@ -12,6 +12,7 @@ Below are all my blog postings... enjoy.
 
 * [Simple Image Rotation](wiki/Simple-Image-Rotation)
 * [Puzzle of the Jars and Pebbles](wiki/Puzzle-of-the-Jars-and-Pebbles)
+* [Layered Build Scripting](wiki/Layered-Build-Scripting)
 * [Boilerplate Ant Build](wiki/Boilerplate-Ant-Build)
 
 ## 2008
