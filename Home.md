@@ -10,6 +10,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [Property backed Configuration](wiki/Property-backed-Configuration)
 * [Parsing Name/Value Pairs](wiki/Parsing-Name-Value-Pairs)
 * [Simple Image Rotation](wiki/Simple-Image-Rotation)
 * [Puzzle of the Jars and Pebbles](wiki/Puzzle-of-the-Jars-and-Pebbles)
