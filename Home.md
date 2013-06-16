@@ -15,6 +15,7 @@ Below are all my blog postings... enjoy.
 
 ## 2008
 
+* [Finding Matching Ints](wiki/Finding-Matching-Ints)
 * [Calling Parent Code from an IFrame](wiki/Calling-Parent-Code-from-an-IFrame)
 * [Ant Input Prompting and Private Targets](wiki/Ant-Input-Prompting-and-Private-Targets)
 * [Floating and Following Div](wiki/Floating-and-Following-Div)
