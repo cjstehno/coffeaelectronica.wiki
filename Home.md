@@ -10,6 +10,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [JavaScript Link Decoration](wiki/JavaScript-Link-Decoration)
 * [Property backed Configuration](wiki/Property-backed-Configuration)
 * [Parsing Name/Value Pairs](wiki/Parsing-Name-Value-Pairs)
 * [Simple Image Rotation](wiki/Simple-Image-Rotation)
