@@ -8,6 +8,10 @@ Below are all my blog postings... enjoy.
 * [Integration Testing with JUnit and Maven](wiki/Integration-Testing-with-JUnit-and-Maven)
 * [Multi-Threaded Work Queue](wiki/Multi-Threaded-Work-Queue)
 
+## 2009
+
+* [Puzzle of the Jars and Pebbles](wiki/Puzzle-of-the-Jars-and-Pebbles)
+
 ## 2008
 
 * [Floating and Following Div](wiki/Floating-and-Following-Div)
