@@ -10,6 +10,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [Message Format Goodies](wiki/Message-Format-Goodies)
 * [Java Preferences API](wiki/Java-Preferences-API)
 * [JavaScript Link Decoration](wiki/JavaScript-Link-Decoration)
 * [Property backed Configuration](wiki/Property-backed-Configuration)
