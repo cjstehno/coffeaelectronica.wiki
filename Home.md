@@ -13,6 +13,7 @@ Below are all my blog postings... enjoy.
 * [Call Screening Tip](wiki/Call-Screening-Tip)
 * [Personal Development Process](wiki/Personal-Development-Process)
 * [Simple Time Unit Conversion](wiki/Simple-Time-Unit-Conversion)
+* [When GStrings Attack!](wiki/When-GStrings-Attack!)
 
 ## 2009
 
