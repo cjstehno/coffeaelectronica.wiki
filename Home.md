@@ -24,6 +24,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [Highlighting Text with JavaScript](wiki/Highlighting-Text-with-JavaScript)
 * [IO Template API](wiki/IO-Template-API)
 * [Tour de Mock 4: Easymock](wiki/Tour-de-Mock-4:-Easymock)
 * [Tour de Mock 3: Mockito](wiki/Tour-de-Mock-3:-Mockito)
