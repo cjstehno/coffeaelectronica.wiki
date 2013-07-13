@@ -160,5 +160,31 @@ function findInts($array){
 ```
 
 He also mentioned the pre-sorting approach as well in order to speed things up. I still need to fully validate the
-php functions that he mentions, but it seems correct. I also didn't go into the error-case much with him, not really
-being a php expert myself.
+php functions that he mentions, but it seems correct. I also didn't go into the error-case much with him, not really being a php expert myself.
+
+## Find Matching Ints with JavaScript
+
+> Originally separate post on 10/30/2009
+
+I realized that I had yet to come up with a JavaScript solution so I decide a quick implementation would be fun.
+
+```html
+<html>
+    <head>
+        <script type="text/javascript">
+            function findDup(items){
+                items.sort();
+                for( var i=0; i<items.length-1; i++){
+                    if( items[i] == items[i+1] ) return items[i];
+                }
+                throw "No duplicate values!";
+            }
+        </script>
+    </head>
+    <body onload="alert( findDup( new Array( 6, 9, 2, 5, 1, 6) ) )">
+    </body>
+</html>
+```
+
+There is not much to it, and nothing really exciting. I also worked up quick versions using [Prototype](http://prototypejs.org) and [JQuery](http://jquery.com); however, neither one really provided any useful deviation from the standard JavaScript approach.
+
