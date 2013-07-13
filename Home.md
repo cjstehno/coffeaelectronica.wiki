@@ -8,6 +8,10 @@ Below are all my blog postings... enjoy.
 * [Integration Testing with JUnit and Maven](wiki/Integration-Testing-with-JUnit-and-Maven)
 * [Multi-Threaded Work Queue](wiki/Multi-Threaded-Work-Queue)
 
+## 2012
+
+* [Call Screening Tip](wiki/Call-Screening-Tip)
+
 ## 2009
 
 * [Message Format Goodies](wiki/Message-Format-Goodies)
