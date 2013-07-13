@@ -272,3 +272,19 @@ reviewing the code, it's not all that less verbose than the Java version, but it
 back to this problem again as I get more experience with Clojure... I am willing to bet there is a more concise way to
 achieve the same results.
 
+## Finding Duplicate Ints: Python
+
+> Originally separate posting on 11/19/2009
+
+Here's a version with Python. It's actually a very interesting language and I am surprised that I have not really looked into it sooner. It has a rich set of built-in libraries and tons of extension modules. The code I came up with is pretty straight-forward:
+
+```python
+def find_dup_int(items):
+    items.sort()
+    for i in range(len(items)-1):
+        if items[i] == items[i+1]:
+            return items[i]
+    raise RuntimeError('No duplicate values found!')
+```
+
+I need to find a handful of other more interesting problems to try when playing with other languages, since this one seems to look basically the same in each language I have tried. I will have to spend a little more time with Python, it feels very useful, and as you can see, not very verbose (though not to a fault).
