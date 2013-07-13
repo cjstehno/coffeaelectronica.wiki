@@ -17,6 +17,7 @@ Below are all my blog postings... enjoy.
 
 ## 2010
 
+* [Finding Your Center](wiki/Finding-Your-Center)
 * [Sorting in JavaScript](wiki/Sorting-in-JavaScript)
 
 ## 2009
