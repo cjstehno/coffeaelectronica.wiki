@@ -11,6 +11,7 @@ Below are all my blog postings... enjoy.
 ## 2012
 
 * [Call Screening Tip](wiki/Call-Screening-Tip)
+* [Personal Development Process](wiki/Personal-Development-Process)
 
 ## 2009
 
