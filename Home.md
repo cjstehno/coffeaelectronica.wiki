@@ -21,6 +21,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [Tour de Mock 4: Easymock](wiki/Tour-de-Mock-4:-Easymock)
 * [Tour de Mock 3: Mockito](wiki/Tour-de-Mock-3:-Mockito)
 * [Tour de Mock 2: JMock](wiki/Tour-de-Mock-2:-JMock)
 * [Tour de Mock 1: Spring Mock](wiki/Tour-de-Mock-1:-Spring-Mock)
