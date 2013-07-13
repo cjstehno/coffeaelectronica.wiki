@@ -17,6 +17,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [XML Serialization](wiki/XML-Serialization)
 * [Development Environment](wiki/Development-Environment)
 * [Message Format Goodies](wiki/Message-Format-Goodies)
 * [Java Preferences API](wiki/Java-Preferences-API)
