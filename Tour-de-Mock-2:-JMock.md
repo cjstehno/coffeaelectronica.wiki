@@ -148,4 +148,4 @@ public class EmailListServlet_JMockTest {
 
 JMock has a good amount of development time under its belt so it is pretty well documented and tested itself. It's got a great API for writing your own parameter matchers, method matchers and expectations. It can be a bit cumbersome at times when the test cases get large and full of a lot of mock plumbing. I tend to try and treat test code with the same refactoring attention that I do normal code... pulling out shared expectations, and creating useful shared assertions, etc, then it's not so bad. There is definitely more code involved with this approach than with something like spring mock; however, you do have quite a wide range of mock-ability that you don't really get with predefined mock implementations.
 
-> You can find the source code used in this posting in my [TourDeMock (http://github.com/cjstehno/coffeaelectronica/tree/master/tourdemock) project.
+> You can find the source code used in this posting in my [TourDeMock](http://github.com/cjstehno/coffeaelectronica/tree/master/tourdemock) project.
