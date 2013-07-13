@@ -288,3 +288,43 @@ def find_dup_int(items):
 ```
 
 I need to find a handful of other more interesting problems to try when playing with other languages, since this one seems to look basically the same in each language I have tried. I will have to spend a little more time with Python, it feels very useful, and as you can see, not very verbose (though not to a fault).
+
+## Finding Duplicate Ints: Ruby and Groovy
+
+> Originally separate posting on 2/22010
+
+### Groovy Version
+
+```groovy
+def findDups( n ){
+    n.sort()
+    for( i in (1..n.size())){
+        if(n[i] == n[i-1]) return n[i]
+    }
+}
+```
+
+In this case, I am allowing null to be the value returned when no duplicate is found. It does seem to be a more
+realistic value for Groovy. It's a pretty straight forward function, along the same lines as the other languages. I
+thought maybe I could find some really cool feature of Groovy that would make this radically different from the Java
+version... nope. It does collapse nicely down to a single line though:
+
+```groovy
+def findDups( n ){ n.sort(); for( i in (1..n.size()) ) if(n[i] == n[i-1]) return n[i] }
+```
+
+### Ruby Version
+
+```ruby
+def findDups( n )
+    n.sort!()
+    for i in (1..n.size())
+        if(n[i] == n[i-1]) then return n[i] end
+    end
+    return nil
+end
+```
+
+Nothing exciting in either case, but worth doing for completeness.
+
+
