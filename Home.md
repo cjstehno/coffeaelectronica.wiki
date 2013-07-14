@@ -24,6 +24,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [Converting Numbers to Ranges](wiki/Converting-Numbers-to-Ranges)
 * [Highlighting Text with JavaScript: JQuery](wiki/Highlighting-Text-with-JavaScript:-JQuery)
 * [Highlighting Text with JavaScript](wiki/Highlighting-Text-with-JavaScript)
 * [IO Template API](wiki/IO-Template-API)
