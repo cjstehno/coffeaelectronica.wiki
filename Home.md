@@ -2,7 +2,6 @@ Below are all my blog postings... enjoy.
 
 ## 2013
 
-* [Mapping Large Data Sets](wiki/Mapping-Large-Data-Sets)
 * [Javassist: Mind Blown](wiki/Javassist:-Mind-Blown)
 * [JUnit Rules](wiki/JUnit-Rules)
 * [Integration Testing with JUnit and Maven](wiki/Integration-Testing-with-JUnit-and-Maven)
