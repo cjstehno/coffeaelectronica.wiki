@@ -24,6 +24,7 @@ Below are all my blog postings... enjoy.
 
 ## 2009
 
+* [Herding Jackrabbit](wiki/Herding-Jackrabbit)
 * [Collapsible Divs with JQuery](wiki/Collapsible-Divs-with-JQuery)
 * [Converting Numbers to Ranges](wiki/Converting-Numbers-to-Ranges)
 * [Highlighting Text with JavaScript: JQuery](wiki/Highlighting-Text-with-JavaScript:-JQuery)
