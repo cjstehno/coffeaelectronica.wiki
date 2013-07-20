@@ -15,6 +15,10 @@ Below are all my blog postings... enjoy.
 * [Simple Time Unit Conversion](wiki/Simple-Time-Unit-Conversion)
 * [When GStrings Attack!](wiki/When-GStrings-Attack!)
 
+## 2011
+
+* [Adding Icons to your Links](wiki/Adding-Icons-to-your-Links)
+
 ## 2010
 
 * [Java and IPv6](wiki/Java-and-IPv6)
