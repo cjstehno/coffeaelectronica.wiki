@@ -30,6 +30,7 @@ Below are all my blog postings... enjoy. Or, you can check out my [favorite soft
 
 ## 2009
 
+* [If at first you don't succeed...](wiki/If-at-first-you-don't-succeed...)
 * [Herding Jackrabbit](wiki/Herding-Jackrabbit)
 * [Collapsible Divs with JQuery](wiki/Collapsible-Divs-with-JQuery)
 * [Converting Numbers to Ranges](wiki/Converting-Numbers-to-Ranges)
