@@ -18,6 +18,7 @@ Below are all my blog postings... enjoy. Or, you can check out my [favorite soft
 
 ## 2011
 
+* [Home Server v2](wiki/Home-Server-v2)
 * [Determining Overlap Across Multiple Variables](wiki/Determining-Overlap-Across-Multiple-Variables)
 * [Adding Icons to your Links](wiki/Adding-Icons-to-your-Links)
 
