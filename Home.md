@@ -10,6 +10,7 @@ Below are all my blog postings... enjoy.
 
 ## 2012
 
+* [Google Protocol Buffers](wiki/Google-Protocol-Buffers)
 * [Call Screening Tip](wiki/Call-Screening-Tip)
 * [Personal Development Process](wiki/Personal-Development-Process)
 * [Simple Time Unit Conversion](wiki/Simple-Time-Unit-Conversion)
