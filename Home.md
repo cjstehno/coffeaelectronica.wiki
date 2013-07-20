@@ -1,4 +1,4 @@
-Below are all my blog postings... enjoy.
+Below are all my blog postings... enjoy. Or, you can check out my [favorite software](wiki/Software).
 
 ## 2013
 
