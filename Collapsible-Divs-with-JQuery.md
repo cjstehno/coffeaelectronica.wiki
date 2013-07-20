@@ -34,4 +34,4 @@ block will toggle by sliding up or down in about half a second. With this model 
 "components" on a page without the concern about event collision since the event handling is based on the click
 location. Add in a little CSS and you end up with:
 
-![Screen shot of div.](https://github.com/cjstehno/coffeaelectronica/blob/master/content/files/collapsable-div.png)
+![Screen shot of div.](https://raw.github.com/cjstehno/coffeaelectronica/master/content/files/collapsable-div.png)
