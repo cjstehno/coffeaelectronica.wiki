@@ -18,6 +18,7 @@ Below are all my blog postings... enjoy.
 
 ## 2011
 
+* [Determining Overlap Across Multiple Variables](wiki/Determining-Overlap-Across-Multiple-Variables)
 * [Adding Icons to your Links](wiki/Adding-Icons-to-your-Links)
 
 ## 2010
