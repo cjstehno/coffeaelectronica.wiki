@@ -34,10 +34,4 @@ block will toggle by sliding up or down in about half a second. With this model 
 "components" on a page without the concern about event collision since the event handling is based on the click
 location. Add in a little CSS and you end up with:
 
-<div class="separator" style="clear: both; text-align: center;"><a
-        href="http://4.bp.blogspot.com/-RUYANpK2FGc/T-kOc9lJ8DI/AAAAAAAAC8w/L1kSsB1I1JQ/s1600/collapsable-div.png"
-        imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img border="0"
-                                                                          src="http://4.bp.blogspot.com/-RUYANpK2FGc/T-kOc9lJ8DI/AAAAAAAAC8w/L1kSsB1I1JQ/s1600/collapsable-div.png"/></a>
-</div>
-<br/></body>
-</html>
+IMAGE
