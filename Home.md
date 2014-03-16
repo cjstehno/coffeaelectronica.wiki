@@ -1,5 +1,9 @@
 Below are all my blog postings... enjoy. Or, you can check out my [favorite software](wiki/Software).
 
+## 2014
+
+* Going Native with Gradle
+
 ## 2013
 
 * [Mapping Large Data Sets](wiki/Mapping-Large-Data-Sets)
