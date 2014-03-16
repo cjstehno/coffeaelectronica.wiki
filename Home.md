@@ -2,7 +2,7 @@ Below are all my blog postings... enjoy. Or, you can check out my [favorite soft
 
 ## 2014
 
-* Going Native with Gradle
+* [Going Native with Gradle](wiki/Going-Native-with-Gradle)
 
 ## 2013
 
