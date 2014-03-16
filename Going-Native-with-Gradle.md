@@ -28,9 +28,11 @@ public class HelloWorld {
 }
 ```
 
-with a stardard Gradle build file as a starting point: 
+with a standard Gradle build file as a starting point: 
 
 ```groovy
+// hello/build.gradle
+
 apply plugin:'java'
 
 repositories {
@@ -50,7 +52,7 @@ apply plugin:'application'
 mainClassName = 'hello.HelloWorld'
 ```
 
-This adds the `run` task to the build which will run the `HelloWorld` main class; however, this still won't work since it does not know how to deal with the LWJGL native libraries. That's whwere the `natives` plugin comes in. At this time there is no official release of the plugin on Bintray (coming soon), so you will need to clone the repo and build the plugin, then install it into your local maven repo:
+This adds the `run` task to the build which will run the `HelloWorld` main class; however, this still won't work since it does not know how to deal with the LWJGL native libraries. That's where the `natives` plugin comes in. At this time there is no official release of the plugin on Bintray (coming soon), so you will need to clone the repo and build the plugin, then install it into your local maven repo:
 
 ```
 git clone git@github.com:cjstehno/gradle-natives.git
@@ -76,8 +78,7 @@ buildscript {
 apply plugin:'natives'
 ```
 
-And then you will need to apply the custom configuration for your specific native libraries. You will need to add
-an entry in the jars list for each dependency jar containing native libraries. These are the jars that will be searched on the classpath for native libraries by platform.
+And then you will need to apply the custom configuration for your specific native libraries. You will need to add an entry in the jars list for each dependency jar containing native libraries. These are the jars that will be searched on the classpath for native libraries by platform.
 
 ```groovy
 natives {
@@ -97,7 +98,7 @@ Which will copy the libraries into a directory for each platform under `build/na
 
 ```groovy
 run {
-    systemProperty 'java.library.path', file( "build/natives/windows" )
+    systemProperty 'java.library.path', file( 'build/natives/windows' )
 }
 ```
 
