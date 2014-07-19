@@ -32,3 +32,92 @@ class Headers {
 
 I won't explain much about the `Headers` class, other than it takes a closure and delegates the method calls of it onto a `Headers` instance to populate it. For our purposes it just makes a nice simple way to show closure usage in the example.
 
+Now, we need a configuration file to load. It's just a simple text file:
+
+```text
+hostname 'localhost'
+
+port 2468
+
+headers {
+    header 'Content-type','text/html'
+    header 'Content-length',10101
+}
+```
+
+The script-based configuration is similar to the delegated builder, in that the method calls of the "script" (text configuration file) will be delegated to an instance of the `Configuration` class. For that to work, we could override the `missingMethod()` method and handle each desired operation, or if we have a good idea of the configuration (as we do in our case), we could just add the missing methods, as follows:
+
+```groovy
+@ToString(includeNames=true)
+class Configuration {
+
+    String hostName
+    int port
+    Headers headers
+   
+    void hostname( final String name ){
+        this.hostName = name
+    }
+
+    void port( final int port ){
+        this.port = port
+    }
+    
+    void headers( final Closure closure ){
+        this.headers = Headers.headers( closure )
+    }
+}
+```
+
+Basically, they are just setters in our case; however, you could do whatever conversion or validation you need, they're just method calls.
+
+The final part needed to make this work, is the Groovy magic. We need to load the text as a script in a `GroovyShell`, parse it and run it. The whole code for the `Configuration` object is shown below:
+
+```groovy
+@ToString(includeNames=true)
+class Configuration {
+
+    String hostName
+    int port
+    Headers headers
+   
+    void hostname( final String name ){
+        this.hostName = name
+    }
+
+    void port( final int port ){
+        this.port = port
+    }
+    
+    void headers( final Closure closure ){
+        this.headers = Headers.headers( closure )
+    }
+
+    static Configuration configure( final File file ){
+        def script = new GroovyShell(
+            new CompilerConfiguration(
+                scriptBaseClass:DelegatingScript.class.name 
+            )
+        ).parse(file)
+
+        def configuration = new Configuration()
+        script.setDelegate( configuration )
+        script.run()
+
+        return configuration
+    }
+}
+```
+
+The important parts are the use of the `DelegatingScript` as the `scriptBaseClass` and then setting the `Configuration` instance as the delegate for the script. Now if you run the following:
+
+```
+def conf = Configuration.configure( new File('conf.txt') )
+println conf
+```
+
+You get something like the following output: 
+
+```
+Configuration(hostName:localhost, port:2468, headers:Headers(values:[Content-type:text/html, Content-length:10101]))
+```
