@@ -5,6 +5,7 @@ To start out with, we need a configuration holder class, which we'll just call `
 ```groovy
 class Configuration {
     String hostName
+    String protocol
     int port
     Headers headers
 }
@@ -36,7 +37,7 @@ Now, we need a configuration file to load. It's just a simple text file:
 
 ```text
 hostname 'localhost'
-
+protocol = 'https'
 port 2468
 
 headers {
@@ -69,7 +70,7 @@ class Configuration {
 }
 ```
 
-Basically, they are just setters in our case; however, you could do whatever conversion or validation you need, they're just method calls.
+Basically, they are just setters in our case; however, you could do whatever conversion or validation you need, they're just method calls. Also, notice that the `protocol` property in the configuration file is actually setting the property directly with an equals `=` rather than using a method call - this is also valid, though personally I like the way it looks without all the equals signs.
 
 The final part needed to make this work, is the Groovy magic. We need to load the text as a script in a `GroovyShell`, parse it and run it. The whole code for the `Configuration` object is shown below:
 
@@ -78,6 +79,7 @@ The final part needed to make this work, is the Groovy magic. We need to load th
 class Configuration {
 
     String hostName
+    String protocol
     int port
     Headers headers
    
@@ -119,7 +121,7 @@ println conf
 You get something like the following output: 
 
 ```
-Configuration(hostName:localhost, port:2468, headers:Headers(values:[Content-type:text/html, Content-length:10101]))
+Configuration(protocol:https, hostName:localhost, port:2468, headers:Headers(values:[Content-type:text/html, Content-length:10101]))
 ```
 
 Groovy makes simple DSLs, well... simple.
