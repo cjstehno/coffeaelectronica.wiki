@@ -124,4 +124,6 @@ You get something like the following output:
 Configuration(protocol:https, hostName:localhost, port:2468, headers:Headers(values:[Content-type:text/html, Content-length:10101]))
 ```
 
+> Notice, that in the example we didn't define a method for `protocol`, which means that the only way you can set it in the configuration is as a property; however, we could use the property format to set the value of the other fields, such as `port` since there is a setter method available along with the helper method (options are nice).
+
 Groovy makes simple DSLs, well... simple.
