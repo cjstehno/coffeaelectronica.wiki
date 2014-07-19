@@ -121,3 +121,5 @@ You get something like the following output:
 ```
 Configuration(hostName:localhost, port:2468, headers:Headers(values:[Content-type:text/html, Content-length:10101]))
 ```
+
+Groovy makes simple DSLs, well... simple.
