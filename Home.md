@@ -2,6 +2,7 @@ Below are all my blog postings... enjoy. Or, you can check out my [favorite soft
 
 ## 2014
 
+* [Simple Configuration DSL using Groovy](wiki/Simple-Configuration-DSL-using-Groovy)
 * [Going Native with Gradle](wiki/Going-Native-with-Gradle)
 
 ## 2013
