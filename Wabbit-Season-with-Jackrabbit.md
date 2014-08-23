@@ -55,6 +55,12 @@ class Rabbits {
 }
 ```
 
+The important part here is the `TransientRepository` code, which allows you to use/reuse a repository for testing. I found that specifying a repository directory in my build directory was useful since by default it will put a bunch of files and directories in the root of your project when you run the project - it's just a little cleaner when you can run `gradle clean` to wipe out your development repository when needed. The downside of specifying the directory seems to be that your repository is not completely transient. I was not clear whether or not this was always the case or just when I set the directory, hence the need to wipe it out sometimes.
+
+The rest of the code is pretty clear, it just does a login to the repository and writes out some information. When run, you should get something like the following:
+
+```2014-08-23 15:23:09 Rabbits [INFO] Logged in as anonymous to a Jackrabbit repository.```
+
 Also, to round out the project, create a `log4j.properties` file in `src/main/resources` so that your logger has some configuration. I used:
 
 ```
@@ -67,4 +73,8 @@ log4j.appender.Cons = org.apache.log4j.ConsoleAppender
 log4j.appender.Cons.layout = org.apache.log4j.PatternLayout
 log4j.appender.Cons.layout.ConversionPattern = %d{yyyy-MM-dd HH:mm:ss} %c{1} [%p] %m%n
 ```
+
+> If you want to see more about what Jackrabbit is doing, set the logging level for `log4j.logger.org.apache.jackrabbit` to `INFO` - it gets a little verbose, so I turned it down to WARN.
+
+
 
