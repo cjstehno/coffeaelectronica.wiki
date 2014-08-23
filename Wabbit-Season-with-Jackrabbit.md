@@ -271,3 +271,9 @@ When you run this version of the code, you will have output similar to:
 2014-08-23 16:09:18 Rabbits [INFO]  - jcr:uuid : cbdefd4a-ec2f-42d2-b58a-a39942766723
 2014-08-23 16:09:18 Rabbits [INFO]  - jcr:primaryType : nt:resource
 ```
+
+## Conclusion
+
+Jackrabbit seems to still have some development effort behind it, and it's still a lot easier to setup and use when compared with something like ModeShape, which seems to be the only other viable JCR implementation which is not specifically geared to a target use case.
+
+The documentation is lacking, but with some previous experience and a little experimentation, it was not too painful getting things to work.
