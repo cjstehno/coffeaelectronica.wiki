@@ -212,7 +212,7 @@ The first thing we do is create the file node:
 Node fileNode = root.addNode(file.name, 'nt:file')
 ```
 
-Notice, it's of type `nt:file` to designate that it's a file node - you will want to brush up on NodeTypes in the Jackrabbit or JCR documentation if you don't already have a basic understanding; I won't do much more than use them in these examples.
+Notice, it's of type `nt:file` to designate that it's a file node - you will want to brush up on NodeTypes in the Jackrabbit or JCR documentation if you don't already have a basic understanding; I won't do much more than use them in these examples. For the name of the node, we just use the file name.
 
 Second, we create the file content node as a child of the file node:
 
@@ -222,11 +222,20 @@ Binary binary = session.valueFactory.createBinary(file.newInputStream())
 contentNode.setProperty('jcr:data', binary)
 contentNode.setProperty('jcr:lastModified',lastModified)
 
-/ Save the session (and auto-created the properties) ...
+// Save the session (and auto-created the properties) ...
 session.save()
 ```
 
-Notc
+Notice that the child node is named "jcr:content" and is of type "nt:resource" and that it has a property named "jcr:data" containing the binary data content for the file. Of course, the session is saved to persist the changes.
+
+Once we have the file data stored, we want to pull it back out to see that we stored everything as intended:
+
+```groovy
+def node = root.getNode(file.name)
+dumpProps node
+
+dumpProps node.getNode('jcr:content')
+```
 
 The `dumpProps` method just iterates the properties of a given node and writes them to the log file:
 
@@ -244,4 +253,21 @@ private static void dumpProps( Node node ){
         }
     }
 }
+```
+
+When you run this version of the code, you will have output similar to:
+
+```
+2014-08-23 16:09:18 Rabbits [INFO] User (admin) logged into repository (Jackrabbit)
+2014-08-23 16:09:18 Rabbits [INFO] Stored image file data into node (2014-08-19 20.49.40.jpg)...
+2014-08-23 16:09:18 Rabbits [INFO] Node: (2014-08-19 20.49.40.jpg)
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:createdBy : admin
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:created : 2014-08-23T15:59:26.155-05:00
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:primaryType : nt:file
+2014-08-23 16:09:18 Rabbits [INFO] Node: (jcr:content)
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:lastModified : 2014-08-19T20:49:44.000-05:00
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:data : <binary-data>
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:lastModifiedBy : admin
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:uuid : cbdefd4a-ec2f-42d2-b58a-a39942766723
+2014-08-23 16:09:18 Rabbits [INFO]  - jcr:primaryType : nt:resource
 ```
