@@ -133,4 +133,35 @@ When run, this code generates output similar to:
 ```
 (I omitted a bunch of the metadata output lines to clean up the output)
 
+You can see that the new node type data is populated from the metadata and the mixin is properly applied.
 
+Call me crazy, but this approach seems a lot cleaner than the old text-based approach. There are some rules around node types and ensuring that they are not created if they already exist, though this only seems to be a problem in certain use cases - need to investigate that a bit more, but be aware of it.
+
+Now, you can stop here and create new node types all day long, but let's take this experiment a little farther down the rabbit hole. The programmatic approach to node type configuration seems to lend itself nicely to a Groovy-based DSL approach, something like:
+
+```groovy
+private static void registerNodeTypes( Session session ) throws Exception {
+    definitions( session.workspace ){
+        namespace 'pp', 'http://stehno.com/pp'
+
+        nodeType {
+            name 'pp:photo'
+            mixin true
+
+            propertyDefinition {
+                name 'pp:photo-width'
+                requiredType PropertyType.LONG
+                multiple false
+                mandatory true
+            }
+
+            propertyDefinition {
+                name 'pp:photo-height'
+                requiredType PropertyType.LONG
+                multiple false
+                mandatory true
+            }
+        }
+    }
+}
+```
