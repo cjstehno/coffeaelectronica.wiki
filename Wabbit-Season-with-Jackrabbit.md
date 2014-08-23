@@ -162,5 +162,85 @@ When you run this version of the code, you should see something like this:
 2014-08-23 15:45:18 Rabbits [INFO] Removed node.
 ```
 
+## Working with Binary Content
+
+This is where my tour diverts from the original wiki document, which goes on to cover XML data imports. I was more interested in loading binary content, especially image files. To accomplish this, we need to consider how the data is stored in JCR. I found a very helpful article "[Storing Files and Folders](https://docs.jboss.org/author/display/MODE/Storing+files+and+folders?_sscc=t)" from the ModeShape documentation (another JCR implementation) - since it's standard JCR, it is still relevant with Jackrabbit.
+
+Basically you need a node for the file and it's metadata, which has a child node for the actual file content. The article has some nice explanations and diagrams, so if you want more than code and quick discussion I recommend you head over there and take a look at it. For my purpose, I am just going to ingest a single image file and then read out the data to ensure that it was actually stored. The code for the `try/finally` block of our example becomes:
+
+```groovy
+String username = session.userID
+String name = repository.getDescriptor(Repository.REP_NAME_DESC)
+log.info 'User ({}) logged into repository ({})', username, name
+
+Node root = session.rootNode
+
+// Assume that we have a file that exists and can be read ...
+File file = IMAGE_FILE
+
+// Determine the last-modified by value of the file (if important) ...
+Calendar lastModified = Calendar.instance
+lastModified.setTimeInMillis(file.lastModified())
+
+// Create an 'nt:file' node at the supplied path ...
+Node fileNode = root.addNode(file.name, 'nt:file')
+
+// Upload the file to that node ...
+Node contentNode = fileNode.addNode('jcr:content', 'nt:resource')
+Binary binary = session.valueFactory.createBinary(file.newInputStream())
+contentNode.setProperty('jcr:data', binary)
+contentNode.setProperty('jcr:lastModified',lastModified)
+
+// Save the session (and auto-created the properties) ...
+session.save()
+
+log.info 'Stored image file data into node ({})...', file.name
+
+// now get the image node data back out
+
+def node = root.getNode(file.name)
+dumpProps node
+
+dumpProps node.getNode('jcr:content')
+```
+
+Where `IMAGE_FILE` is a `File` object pointing to a JPEG image file.
+
+The first thing we do is create the file node:
+
+```groovy
+Node fileNode = root.addNode(file.name, 'nt:file')
+```
+
+Notice, it's of type `nt:file` to designate that it's a file node - you will want to brush up on NodeTypes in the Jackrabbit or JCR documentation if you don't already have a basic understanding; I won't do much more than use them in these examples.
+
+Second, we create the file content node as a child of the file node:
+
+```groovy
+Node contentNode = fileNode.addNode('jcr:content', 'nt:resource')
+Binary binary = session.valueFactory.createBinary(file.newInputStream())
+contentNode.setProperty('jcr:data', binary)
+contentNode.setProperty('jcr:lastModified',lastModified)
+
+/ Save the session (and auto-created the properties) ...
+session.save()
+```
 
 
+The `dumpProps` method just iterates the properties of a given node and writes them to the log file:
+
+```groovy
+private static void dumpProps( Node node ){
+    log.info 'Node: ({})', node.name
+
+    def iter = node.properties
+    while( iter.hasNext() ){
+        def prop = iter.nextProperty()
+        if( prop.type != PropertyType.BINARY ){
+            log.info ' - {} : {}', prop.name, prop.value.string
+        } else {
+            log.info ' - {} : <binary-data>', prop.name
+        }
+    }
+}
+```
