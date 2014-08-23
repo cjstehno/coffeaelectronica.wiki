@@ -165,3 +165,109 @@ private static void registerNodeTypes( Session session ) throws Exception {
     }
 }
 ```
+
+Seems like a nice clean way to create new node types and their properties with little fuss and muss. So, using a little Groovy DSL closure delegation we can do this without too much pain:
+
+```groovy
+class NodeTypeDefiner {
+
+    private final NodeTypeManager manager
+    private final Workspace workspace
+
+    private NodeTypeDefiner( final Workspace workspace ){
+        this.workspace = workspace
+        this.manager = workspace.nodeTypeManager
+    }
+
+    void namespace( String name, String uri ){
+        if( !workspace.namespaceRegistry.prefixes.contains(name) ){
+            workspace.namespaceRegistry .registerNamespace(name, uri)
+        }
+    }
+
+    static void definitions( final Workspace workspace, Closure closure ){
+        NodeTypeDefiner definer = new NodeTypeDefiner( workspace )
+        closure.delegate = definer
+        closure.resolveStrategy = Closure.DELEGATE_ONLY
+        closure()
+    }
+
+    void nodeType( Closure closure ){
+        def nodeTypeTemplate = new DelegatingNodeTypeTemplate( manager )
+
+        closure.delegate = nodeTypeTemplate
+        closure.resolveStrategy = Closure.DELEGATE_ONLY
+        closure()
+
+        manager.registerNodeType( nodeTypeTemplate, true )
+    }
+}
+```
+
+The key pain point I found here was that with the nested closure structures, I needed to change the `resolveStrategy` so that you get the delegate only rather than the owner - took a little debugging to trace that one down.
+
+The other useful point here was the "Delegating" extensions of the two "template" classes:
+
+```groovy
+class DelegatingNodeTypeTemplate implements NodeTypeDefinition {
+
+    @Delegate NodeTypeTemplate template
+    private final NodeTypeManager manager
+
+    DelegatingNodeTypeTemplate( final NodeTypeManager manager ){
+        this.manager = manager
+        this.template = manager.createNodeTypeTemplate()
+    }
+
+    void name( String name ){
+        template.setName( name )
+    }
+
+    void mixin( boolean mix ){
+        template.mixin = mix
+    }
+
+    void propertyDefinition( Closure closure ){
+        def propertyTemplate = new DelegatingPropertyDefinitionTemplate( manager )
+        closure.delegate = propertyTemplate
+        closure.resolveStrategy = Closure.DELEGATE_ONLY
+        closure()
+        propertyDefinitionTemplates << propertyTemplate
+    }
+}
+
+class DelegatingPropertyDefinitionTemplate implements PropertyDefinition {
+
+    @Delegate PropertyDefinitionTemplate template
+    private final NodeTypeManager manager
+
+    DelegatingPropertyDefinitionTemplate( final NodeTypeManager manager ){
+        this.manager = manager
+        this.template = manager.createPropertyDefinitionTemplate()
+    }
+
+    void name( String name ){
+        template.setName( name )
+    }
+
+    void requiredType( int propertyType ){
+        template.setRequiredType( propertyType )
+    }
+
+    void multiple( boolean value ){
+        template.multiple = value
+    }
+
+    void mandatory( boolean value ){
+        template.mandatory = value
+    }
+}
+```
+
+They provide the helper methods to allow a nice clean DSL. Without them you have only setters, which did not work out cleanly. You just end up with some small delegate classes.
+
+This code takes care of adding in the property definitions, registering namespaces and node types. It does not currently support all the configuration properties; however, that would be simple to add - there are not very many available.
+
+As you can see from the DSL example code, you can now add new node types in a very simple manner. This kind of thing is why I love Groovy so much.
+
+> If there is any interest in this DSL code, I will be using it in one of my own projects, so I could extract it into a library for more public use - let me know if you are interested.
