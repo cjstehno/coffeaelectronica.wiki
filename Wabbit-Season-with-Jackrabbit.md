@@ -226,6 +226,7 @@ contentNode.setProperty('jcr:lastModified',lastModified)
 session.save()
 ```
 
+Notc
 
 The `dumpProps` method just iterates the properties of a given node and writes them to the log file:
 
