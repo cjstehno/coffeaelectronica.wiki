@@ -311,3 +311,5 @@ Date:Fri, 05 Sep 2014 12:15:27 GMT
 ```
 
 As you can see from this long discussion, the Spring-Boot embedded server API is quite useful all on its own. It's nice to see that Spring has exposed this functionality as part of its public API rather than hiding it under the covers somewhere.
+
+> The code I used for this article can be found in the main repository for this project, under the [spring-shoe](https://github.com/cjstehno/coffeaelectronica/tree/master/spring-shoe) directory.
