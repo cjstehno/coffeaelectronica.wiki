@@ -235,5 +235,79 @@ Then, when you run the application, you will get a message in the server output 
 ```
 Initialized: javax.servlet.ServletContextEvent[source=ServletContext@o.s.b.c.e.j.JettyEmbeddedWebAppContext{/,null}]
 ```
-Now, let's do something a bit more interesting - let's setup a Spring-MVC configuration.
+Now, let's do something a bit more interesting - let's setup a Spring-MVC configuration inside our embedded server.
 
+The first thing you need for a minimal Spring-MVC configuration is a `DispatcherServlet` which, at its heart, is just an `HttpServlet` so we can just configure it as a bean in `ShoeConfig`:
+
+```groovy
+@Bean HttpServlet dispatcherServlet(){
+    new DispatcherServlet()
+}
+```
+Then, we need a controller to make sure this configuration works - how about a simple controller that responds with the current time; we will also dump the request count to show that the filter is still in play. The controller looks like:
+
+```groovy
+package shoe.controller
+
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RestController
+
+import javax.servlet.http.HttpServletRequest
+
+@RestController
+class TimeController {
+
+    @RequestMapping('/time')
+    String time( HttpServletRequest request ){
+        "<${request.getAttribute('request-count')}> Current-time: ${new Date()}"
+    }
+}
+```
+Lastly for this example, we need to load the controller into the configuration; just add a `@ComponentScan` annotation to the `ShoeConfig` as:
+
+```groovy
+@ComponentScan(basePackages=['shoe.controller'])
+```
+Fire up the server and hit the [http://localhost:10101/time](http://localhost:10101/time) controller and you see something similar to:
+
+```
+<1002> Current-time: Fri Sep 05 07:02:36 CDT 2014
+```
+Now you have the ability to do any of your Spring-MVC work with this configuration, while the standard filter and servlet still work as before.
+
+> As a best-practice, I would suggest keeping this server configuration code separate from other configuration code for anything more than a trivial application (i.e. you wouldn't do your security and database config in this same file).
+
+For my last discussion point, I want to point out that the embedded server configuration also allows you to do additional customization to the actual server instance during startup. To handle this additional configuration, Spring provides the `JettyServerCustomizer` interface. You simply implement this interface and add it to your sever configuration factory bean. Let's do a little customization:
+
+```groovy
+class ShoeCustomizer implements JettyServerCustomizer {
+
+    @Override
+    void customize( Server server ){
+        SelectChannelConnector myConn = server.getConnectors().find { Connector conn ->
+            conn.port == 10101
+        }
+
+        myConn.maxIdleTime = 1000 * 60 * 60
+        myConn.soLingerTime = -1
+
+        server.setSendDateHeader(true)
+    }
+}
+```
+Basically just a tweak of the main connector and also telling the server to send an additional response header with the date value. This needs to be wired into the factory configuration, so that bean definition becomes:
+
+```groovy
+@Bean EmbeddedServletContainerFactory embeddedServletContainerFactory(){
+    def factory = new JettyEmbeddedServletContainerFactory( 10101 )
+    factory.addServerCustomizers( new ShoeCustomizer() )
+    return factory
+}
+```
+Now when you start the server and hit the time controller you will see an additional header in the response:
+
+```
+Date:Fri, 05 Sep 2014 12:15:27 GMT
+```
+
+As you can see from this long discussion, the Spring-Boot embedded server API is quite useful all on its own. It's nice to see that Spring has exposed this functionality as part of its public API rather than hiding it under the covers somewhere.
