@@ -33,3 +33,48 @@ dependencies {
 ```
 Notice, that I am using the spring-boot library, not the Gradle plugin or "starter" dependencies - this also means that you have to bring in other libraries yourself (e.g. the web and webmvc libraries above).
 
+Next, we need an application starter, which just instantiates a specialized Application context, the `AnnotationConfigEmbeddedWebApplicationContext`:
+
+```groovy
+package shoe
+
+import org.springframework.boot.context.embedded.AnnotationConfigEmbeddedWebApplicationContext
+import org.springframework.boot.context.embedded.EmbeddedWebApplicationContext
+
+class Shoe {
+    static void main( args ){
+        EmbeddedWebApplicationContext context = new AnnotationConfigEmbeddedWebApplicationContext('shoe.config')
+        println "Started context on ${new Date(context.startupDate)}"
+    }
+}
+```
+Where the package `shoe.config` is where my configuration class lives - the package will be auto-scanned. When this class' main method is run, it instantiates the context and just prints out the context start date. Internally this context will search for the embedded server configuration beans as well as any servlets and filters to be loaded on the server - but I am jumping ahead; we need a configuration class:
+
+```groovy
+package shoe.config
+
+import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory
+import org.springframework.boot.context.embedded.jetty.JettyEmbeddedServletContainerFactory
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
+import org.springframework.web.servlet.config.annotation.EnableWebMvc
+
+@Configuration
+@EnableWebMvc
+class ShoeConfig {
+
+    @Bean EmbeddedServletContainerFactory embeddedServletContainerFactory(){
+        new JettyEmbeddedServletContainerFactory( 10101 )
+    }
+}
+```
+As you can see, it's just a simple Java-based configuration class. The `EmbeddedServletContainerFactory` class is the crucial part here. The context loader searches for a configured bean of that type and then loads it to create the embedded servlet container - a Jetty container in this case, running on port 10101.
+
+Now, if you run `Shoe.main()` you will see some logging similar to what is shown below:
+
+```
+...
+INFO: Jetty started on port: 10101
+Started context on Thu Sep 04 18:59:24 CDT 2014
+```
+You have a running server, though its pretty boring since you have nothing useful configured.
