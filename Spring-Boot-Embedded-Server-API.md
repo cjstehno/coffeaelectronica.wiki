@@ -148,4 +148,56 @@ Lastly for this case, we need to register the filter as a bean in the `ShoeConfi
     new RequestCountFilter()
 }
 ```
-Now, run the application again
+Now, run the application again and hit the hello servlet a few times and you will see something like:
+
+```
+<10> Hello, Chris
+```
+The default url-mapping for the filter is "/*" (all requests). While, this may be useful for some quick demo cases, it would be much more useful to be able to define the servlet and filter configuration similar to what you would do in the web container configuration - well, that's where the `RegistrationBeans` come into play.
+
+Revisiting the servlet and filter configuration in `ShoeConfig` we can now provide a more detailed configuration with the help of the `ServletRegistrationBean` and the `FilterRegistrationBean` classes, as follows:
+
+```groovy
+@Bean ServletRegistrationBean helloServlet(){
+    new ServletRegistrationBean(
+        urlMappings:[ '/hello' ],
+        servlet: new HelloServlet()
+    )
+}
+
+@Bean FilterRegistrationBean countingFilter(){
+    new FilterRegistrationBean(
+        urlPatterns:[ '/*' ],
+        filter: new RequestCountFilter()
+    )
+}
+```
+We still leave the filter mapped to all requests, but you now have access to any of the filter mapping configuration parameters. For instance, we can add a simple init-param to the filter, such as:
+
+```groovy
+int startValue = 0
+
+private AtomicInteger count
+
+@Override
+protected void initFilterBean() throws ServletException {
+    count = new AtomicInteger(startValue)
+}
+```
+This will allow the starting value of the count to be specified as a filter init-parameter, which can be easily configured in the filter configuration:
+
+```groovy
+@Bean FilterRegistrationBean countingFilter(){
+    new FilterRegistrationBean(
+        urlPatterns:[ '/*' ],
+        filter: new RequestCountFilter(),
+        initParameters:[ 'startValue': '1000' ]
+    )
+}
+```
+Nice and simple. Now, when you run the application again and browse to [http://localhost:10101/helloServlet?name=Chris](http://localhost:10101/helloServlet?name=Chris) you get a 404 error. Why? Well, now you have specified a url-mapping for the servlet, try [http://localhost:10101/hello?name=Chris](http://localhost:10101/hello?name=Chris) and you will see the expected result, something like:
+
+```
+<1004> Hello, Chris
+```
+You can also register listeners...
