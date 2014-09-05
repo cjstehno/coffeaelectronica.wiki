@@ -2,6 +2,7 @@ Below are all my blog postings... enjoy. Or, you can check out my [favorite soft
 
 ## 2014
 
+* [Spring-Boot Embedded Server API](wiki/Spring-Boot-Embedded-Server-API)
 * [NodeTypes: Deeper Down the Rabbit Hole](wiki/NodeTypes:-Deeper-Down-the-Rabbit-Hole)
 * [Wabbit Season with Jackrabbit](wiki/Wabbit-Season-with-Jackrabbit)
 * [Simple Configuration DSL using Groovy](wiki/Simple-Configuration-DSL-using-Groovy)
