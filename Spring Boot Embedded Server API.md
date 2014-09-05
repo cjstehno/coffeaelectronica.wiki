@@ -172,7 +172,7 @@ Revisiting the servlet and filter configuration in `ShoeConfig` we can now provi
     )
 }
 ```
-We still leave the filter mapped to all requests, but you now have access to any of the filter mapping configuration parameters. For instance, we can add a simple init-param to the filter, such as:
+We still leave the filter mapped to all requests, but you now have access to any of the filter mapping configuration parameters. For instance, we can add a simple init-param to the `RequestCountingFilter`, such as:
 
 ```groovy
 int startValue = 0
@@ -200,4 +200,40 @@ Nice and simple. Now, when you run the application again and browse to [http://l
 ```
 <1004> Hello, Chris
 ```
-You can also register listeners...
+You can also register `ServletContextListeners` in a similar manner. Let's create a simple one:
+
+```groovy
+package shoe.servlet
+
+import javax.servlet.ServletContextEvent
+import javax.servlet.ServletContextListener
+
+class LoggingListener implements ServletContextListener {
+
+    @Override
+    void contextInitialized(ServletContextEvent sce) {
+        println "Initialized: $sce"
+    }
+
+    @Override
+    void contextDestroyed(ServletContextEvent sce) {
+        println "Destroyed: $sce"
+    }
+}
+```
+And then configure it in `ShoeConfig`:
+
+```groovy
+@Bean ServletListenerRegistrationBean listener(){
+    new ServletListenerRegistrationBean(
+        listener: new LoggingListener()
+    )
+}
+```
+Then, when you run the application, you will get a message in the server output like:
+
+```
+Initialized: javax.servlet.ServletContextEvent[source=ServletContext@o.s.b.c.e.j.JettyEmbeddedWebAppContext{/,null}]
+```
+Now, let's do something a bit more interesting - let's setup a Spring-MVC configuration.
+
