@@ -77,4 +77,36 @@ Now, if you run `Shoe.main()` you will see some logging similar to what is shown
 INFO: Jetty started on port: 10101
 Started context on Thu Sep 04 18:59:24 CDT 2014
 ```
-You have a running server, though its pretty boring since you have nothing useful configured.
+You have a running server, though its pretty boring since you have nothing useful configured. Let's start make it say hello using a simple servlet named `HelloServlet`:
+
+```groovy
+package shoe.servlet
+
+import javax.servlet.ServletException
+import javax.servlet.http.HttpServlet
+import javax.servlet.http.HttpServletRequest
+import javax.servlet.http.HttpServletResponse
+
+class HelloServlet extends HttpServlet {
+
+    @Override
+    protected void doGet( HttpServletRequest req, HttpServletResponse resp ) throws ServletException, IOException{
+        resp.writer.withPrintWriter { w->
+            w.println "Hello, ${req.getParameter('name')}"
+        }
+    }
+}
+```
+It's just a simple `HttpServlet` extension that says "hello" with the input value from the "name" parameter. Nothing really special here. Moving back to the `ShoeConfig` class, the modifications are minimal, you just create the servlet and register it as a bean.
+
+```groovy
+@Bean HttpServlet helloServlet(){
+    new HelloServlet()
+}
+```
+Now fire the server up again, and browse to [http://localhost:10101/helloServlet?name=Chris](http://localhost:10101/helloServlet?name=Chris) and you will get a response of:
+
+```
+Hello, Chris
+```
+Actually, any path will resolve to that servlet since it's the only one configured. I will come back to configuration of multiple servlets and how to specify the url-mappings in a little bit, but let's take the next step and setup a `Filter` implementation.
