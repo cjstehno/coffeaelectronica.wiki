@@ -97,7 +97,7 @@ class HelloServlet extends HttpServlet {
     }
 }
 ```
-It's just a simple `HttpServlet` extension that says "hello" with the input value from the "name" parameter. Nothing really special here. Moving back to the `ShoeConfig` class, the modifications are minimal, you just create the servlet and register it as a bean.
+It's just a simple `HttpServlet` extension that says "hello" with the input value from the "name" parameter. Nothing really special here. We could have just as easily used an extension of Spring's `HttpServletBean` here instead. Moving back to the `ShoeConfig` class, the modifications are minimal, you just create the servlet and register it as a bean.
 
 ```groovy
 @Bean HttpServlet helloServlet(){
@@ -109,4 +109,43 @@ Now fire the server up again, and browse to [http://localhost:10101/helloServlet
 ```
 Hello, Chris
 ```
-Actually, any path will resolve to that servlet since it's the only one configured. I will come back to configuration of multiple servlets and how to specify the url-mappings in a little bit, but let's take the next step and setup a `Filter` implementation.
+Actually, any path will resolve to that servlet since it's the only one configured. I will come back to configuration of multiple servlets and how to specify the url-mappings in a little bit, but let's take the next step and setup a `Filter` implementation. Let's create a Filter that counts requests as they come in and then passes the current count along with the continuing request.
+
+```groovy
+package shoe.servlet
+
+import org.springframework.web.filter.GenericFilterBean
+
+import javax.servlet.FilterChain
+import javax.servlet.ServletException
+import javax.servlet.ServletRequest
+import javax.servlet.ServletResponse
+import java.util.concurrent.atomic.AtomicInteger
+
+class RequestCountFilter extends GenericFilterBean {
+
+    private final AtomicInteger count = new AtomicInteger(0)
+
+    @Override
+    void doFilter( ServletRequest request, ServletResponse response, FilterChain chain ) throws IOException, ServletException{
+        request.setAttribute('request-count', count.incrementAndGet())
+
+        chain.doFilter( request, response )
+    }
+}
+```
+In this case, I am using the Spring helper, `GenericFilterBean` simply so I only have one method to implement, rather than three. I could have used a simple `Filter` implementation.
+
+In order to make use of this new count information, we can tweak the `HelloServlet` so that it prints out the current count with the response - just change the `println` statement to:
+
+```groovy
+w.println "<${req.getAttribute('request-count')}> Hello, ${req.getParameter('name')}"
+```
+Lastly for this case, we need to register the filter as a bean in the `ShoeConfig` class:
+
+```groovy
+@Bean Filter countingFilter(){
+    new RequestCountFilter()
+}
+```
+Now, run the application again
