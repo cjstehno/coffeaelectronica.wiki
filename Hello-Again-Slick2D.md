@@ -134,5 +134,6 @@ are ready to go. Run the following to run the project.
 
 And if all is well, you will see the game window and message.
 
-Like I said, this is mostly just for getting my development environment up and running as a sanity check, but maybe it is 
-useful to others.
+Like I said, this is mostly just for getting my development environment up and running as a sanity check, but maybe it is useful to others.
+
+> Yes, the explicit `unpackNatives` calls are annoying, it's something I am working on.
