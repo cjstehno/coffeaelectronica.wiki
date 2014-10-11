@@ -1,16 +1,3 @@
-
-setup basic gradle build using groovy as coding langugage
-
-I will use a groovified version of the hello world slick 2d application
-http://slick.ninjacave.com/wiki/index.php?title=Hello_World
-
-since the last time I looked, another developer has created a public maven distribution of slick.
-https://github.com/nguillaumin/slick2d-maven
-
-still needs some help with the native libraries (reference my natives post)
-
-----
-
 I am finally getting back around to working on my little game programming project and I realized that somewhere along the
 way, my project stopped working. I am using the [Slick2D](http://slick.ninjacave.com/) library, which seems to have little 
 in the way of formal release or distribution so it didn't surprise me. I think I had something hacked together making it 
