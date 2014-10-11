@@ -75,7 +75,9 @@ libraries and putting them in your build so that they are easily accessible by y
 the bottom of the file, in the `natives` block - we want to extract the native libraries from the lwjgl and jinput libraries
 for this project and in my case, I only care about the Windows versions (leave off `platforms` to get all platforms).
 
-The second point of interest here is the use of the `application` plugin. This plugin provides an easy way to run your game
+There was one interesting development during my time away from this project, a 3rd-party jar version of Slick2D has been pushed to maven central, which makes it a lot easier - I think I had to build it myself and fiddle with pushing it to my local maven repo or something. Now it's just another remote library (hopefully it works as expected - I have not played with it yet).
+
+The last point of interest here is the use of the `application` plugin. This plugin provides an easy way to run your game
 while specifying the `java.library.path` which is the painful part of running applications with native libraries. With the 
 `application` plugin and the `run` configuration in place, you can run the game from Gradle - admittedly not ideal, but this 
 is just development; I actually have a configuration set for the IzPack installer that I will write about later.
