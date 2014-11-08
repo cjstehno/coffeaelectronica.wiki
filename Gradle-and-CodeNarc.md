@@ -40,4 +40,8 @@ This will keep the rule active, but will allow line lengths of 150 rather than t
 
 Running the analysis is simple, the `check` task may be run by itself, or it will be run along with the `build` task.
 
+    gradle check
+
+The reports (main and test) will be available in the `build/reports/codenarc` directory as two html files. They are not the prettiest reports, but they are functional.
+
 If you  are starting to use CodeNarc on an existing project, you may want to take a phased approach to applying and customizing rules so that you are not instantly bogged down with rule violations - do a few passes with the trimmed down rule set, fix what you can fix quickly and configure or disable the others and set your thresholds to a sensible level then make a goal to drop the numbers with each sprint or release so that progress is made.
